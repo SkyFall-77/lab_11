@@ -1,0 +1,30 @@
+образ:       localhost:5005/docker02/app:1.0.0
+digest:      localhost:5005/docker02/app@sha256:b6bf031d5cfa36da3a64c55b0ac7adfc4c6e5cacf7f667f9df3812ad686322a3
+Dockerfile:  /home/kali/appsec/lab_11/course_labs/labs/advanced/docker02/source/app/Dockerfile
+
+== подпись
+   подпись верна для ключа cosign.pub
+
+== базовый образ
+   python:3.13-alpine закреплён по digest
+
+== пользователь
+   USER: 10001:10001
+
+== история слоёв
+   похоже на секрет: GPG_KEY /run/secrets/api_token 
+
+== файлы в образе
+   найдено: /usr/local/lib/python3.13/site-packages/pip/_vendor/certifi/cacert.pem 
+
+== уязвимости
+   просканировано целей: 2
+   CRITICAL: 0
+
+== находки
+   [исключена] history-secret  GPG_KEY                                    причина: Ложное срабатывание: отпечаток публичного ключа проверки подписи исходников CPython в базовом образе.
+   [исключена] history-secret  /run/secrets/api_token                     причина: Ложное срабатывание: путь временного монтирования BuildKit. Проверка истории дала 0 совпадений со значением токена.
+   [исключена] leak-file       /usr/local/lib/python3.13/site-packages/pip/_vendor/certifi/cacert.pem причина: Ложное срабатывание: расширение PEM у публичного набора корневых CA-сертификатов. Проверка дала 0 закрытых ключей.
+
+итог: открыто 0, исключено 3, лишних исключений 0, пропущено проверок 0
+решение: образ допущен
